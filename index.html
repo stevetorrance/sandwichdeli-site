@@ -3,40 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SandwichDELI: coming soon</title>
-<meta name="description" content="Menu board, kitchen prep and shop management for sandwich shops. Website coming soon.">
+<title>SandwichDELI: this is not a sandwich shop</title>
+<meta name="description" content="It’s the app that runs one. Menu board, kitchen tickets, stock and costs for sandwich shops. You bring the bread.">
 <meta name="theme-color" content="#FBF5E9">
-<meta property="og:title" content="SandwichDELI: coming soon">
-<meta property="og:description" content="Menu board, kitchen prep and shop management for sandwich shops.">
+<meta property="og:title" content="This is not a sandwich shop.">
+<meta property="og:description" content="It’s the app that runs one. Menu board, kitchen tickets, stock and costs. You bring the bread.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sandwichdeli.co.uk/">
 <meta property="og:image" content="https://www.sandwichdeli.co.uk/images/icon.png">
-<link rel="icon" type="image/png" href="images/icon.png">
-<style>
-@font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
-* { box-sizing: border-box; }
-body {
-  margin: 0; min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column;
-  padding: clamp(24px, 6vw, 80px);
-  background: #FBF5E9; color: #2B2118;
-  font: 400 1.125rem/1.6 Nunito, system-ui, sans-serif;
-}
-main { margin: auto 0; max-width: 46rem; }
-.logo { display: block; width: min(100%, 25rem); height: auto; transform: translateX(-1.6%); }
-h1 { margin: clamp(2.5rem, 7vw, 4.5rem) 0 0; font-size: clamp(2.25rem, 6.5vw, 4rem); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
-p { margin: 1.5rem 0 0; max-width: 34rem; color: #6B5B4B; font-size: 1.25rem; text-wrap: pretty; }
-.soon { color: #B4540A; font-weight: 700; }
-footer { padding-top: 2.5rem; color: #6B5B4B; font-size: 1rem; }
-</style>
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<main>
-  <img class="logo" src="images/logo.png" width="960" height="229" alt="SandwichDELI">
-  <h1>From the menu board to the kitchen.</h1>
-  <p>SandwichDELI runs a sandwich shop’s menu board, kitchen tickets, stock and costs, all in one place.</p>
-  <p class="soon">Our website is coming soon.</p>
+<a class="skip" href="#main">Skip to the filling</a>
+<header>
+  <div class="wrap">
+    <a href="/"><img class="on-light" src="/images/logo.png" width="960" height="229" alt="SandwichDELI"><img class="on-dark" src="/images/logo-dark.png" width="960" height="242" alt="SandwichDELI"></a>
+    <a class="button" href="#jobs">What it does</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div>
+      <h1>This is not a sandwich shop.</h1>
+      <p>It’s the app that runs one.</p>
+      <p class="lead">Menu board, kitchen tickets, stock and costs, all in one place. You bring the bread.</p>
+      <div class="actions">
+        <a class="button" href="#jobs">See what’s in it</a>
+        <span>Demo’s in the oven.</span>
+      </div>
+    </div>
+    <figure>
+      <div class="screen">
+        <div class="board-head">Today’s menu <span>Eat in or take away</span></div>
+        <div class="board-cols">
+          <div>
+            <h3>Sandwiches</h3>
+            <div class="dish"><span>BLT</span><b>£4.95</b></div>
+            <div class="dish"><span>Cheese and pickle</span><b>£4.50</b></div>
+            <div class="dish"><span>Coronation chicken</span><b>£5.25</b></div>
+            <div class="dish gone"><span>Tuna mayo</span>Sold out</div>
+          </div>
+          <div>
+            <h3>Hot drinks</h3>
+            <div class="dish"><span>Tea</span><b>£1.90</b></div>
+            <div class="dish"><span>Flat white</span><b>£2.95</b></div>
+            <div class="dish"><span>Hot chocolate</span><b>£3.10</b></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>A sample menu board. Alas, the BLT is for display purposes only.</figcaption>
+    </figure>
+  </section>
+
+  <section class="themes">
+    <div class="wrap">
+      <div>
+        <h2>Pick a flavour</h2>
+        <p>These are the app’s own colour themes. Try one and watch this page change its outfit.</p>
+      </div>
+      <div class="swatches" id="swatches" role="group" aria-label="Colour themes"></div>
+    </div>
+  </section>
+
+  <section class="wrap jobs" id="jobs">
+    <div class="job">
+      <div>
+        <h2>A menu board that knows when the tuna’s gone</h2>
+        <p>Put your menu on any screen in the shop. Change a price or mark something sold out, and the board catches up by itself. No chalk, no ladder.</p>
+        <p>It can show your offers, opening times and team in between, so the screen earns its keep.</p>
+      </div>
+      <figure>
+        <div class="screen">
+          <h3>Tuna mayo</h3>
+          <dl class="sums">
+            <div><dt>On the board</dt><dd>Sold out</dd></div>
+            <div><dt>Eat in</dt><dd>£4.75</dd></div>
+            <div><dt>Take away</dt><dd>£4.60</dd></div>
+          </dl>
+        </div>
+        <figcaption>Gone, but not forgotten.</figcaption>
+      </figure>
+    </div>
+
+    <div class="job">
+      <div>
+        <h2>Kitchen tickets that never fall behind the fridge</h2>
+        <p>Orders appear on a tablet in the kitchen with a chime. Tap to start, tap when it’s ready, and nobody has to decode anyone’s handwriting.</p>
+        <p>There’s a morning prep list too, for the jobs best done before the queue arrives.</p>
+      </div>
+      <figure>
+        <div class="screen tickets">
+          <div class="ticket"><strong>14 <small>3 min</small></strong><ul><li>1 × BLT</li><li>1 × Flat white, oat milk</li></ul><span class="state ready">Ready</span></div>
+          <div class="ticket"><strong>15 <small>Just in</small></strong><ul><li>2 × Cheese and pickle</li><li>2 × Tea</li></ul><span class="state">Start</span></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="job">
+      <div>
+        <h2>Find out what a BLT really costs you</h2>
+        <p>Add up the ingredients, the packaging and the minutes spent making it. Then see what’s left when the bread’s been paid for.</p>
+        <p>When a supplier puts a price up, you can see which dishes it affects.</p>
+      </div>
+      <figure>
+        <div class="screen">
+          <h3>BLT, take away</h3>
+          <dl class="sums">
+            <div><dt>Ingredients</dt><dd>£1.32</dd></div>
+            <div><dt>Packaging</dt><dd>£0.12</dd></div>
+            <div><dt>Making it</dt><dd>£0.50</dd></div>
+            <div><dt>Selling price</dt><dd>£4.95</dd></div>
+            <div class="total"><dt>Left over</dt><dd>£3.01</dd></div>
+          </dl>
+        </div>
+        <figcaption>Made-up figures, before rent, bills and the odd dropped tomato.</figcaption>
+      </figure>
+    </div>
+
+    <div class="job">
+      <div>
+        <h2>Training Day, minus the wasted mayo</h2>
+        <p>New starters practise your real menu on a tablet: the right ingredients, in the right order, in the right amounts.</p>
+        <p>Once they’ve got it, there’s a challenge from memory and a leader board to argue about.</p>
+      </div>
+      <figure>
+        <div class="screen scale">
+          <h3>Mayonnaise</h3>
+          <output>15 g</output>
+          <div class="bar" aria-hidden="true"><i></i><b></b></div>
+          <p>Spot on. Step away from the tub.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap allergens">
+    <h2>Allergen information</h2>
+    <div>
+      <p>SandwichDELI covers the 14 allergens that UK food businesses must tell customers about. Each dish’s allergens are worked out from the ingredients in its recipe, and customers can see them by tapping the dish on the menu board.</p>
+      <p>The information is only as accurate as the ingredients and recipes entered. The shop is responsible for checking it against supplier labels and keeping it up to date.</p>
+      <p>The menus, prices and dishes on this website are samples. Do not use them as allergen information.</p>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <dl>
+        <div><dt>You supply the hardware</dt><dd>SandwichDELI is an app, so no equipment is included. You’ll need a Windows PC, laptop or mini PC, and a router if you want to connect tablets and screens. It doesn’t need a powerful computer.</dd></div>
+        <div><dt>Your data stays in your shop</dt><dd>Menu, prices and sales are kept on that computer.</dd></div>
+        <div><dt>Tablets and screens join in</dt><dd>They connect over the shop’s own network, using a web browser.</dd></div>
+        <div><dt>Pick your currency</dt><dd>Choose from 12, including pounds, euros and US dollars. UK VAT is worked out for you.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap end">
+    <h2>Still hungry?</h2>
+    <p>Alas, we only do the software. A demo you can play with is on its way.</p>
+    <p>Questions? We’re all ears. And crusts.</p>
+    <a class="button" href="mailto:hello@sandwichdeli.co.uk">hello@sandwichdeli.co.uk</a>
+  </section>
 </main>
-<footer>© 2026 SandwichDELI</footer>
+
+<footer><div class="wrap"><span>© 2026 SandwichDELI</span><span>Menus and figures shown are samples.</span></div></footer>
+<script src="/site.js"></script>
 </body>
 </html>
