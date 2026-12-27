@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the hood: SandwichDELI</title>
+<meta name="description" content="The technical details: server, minimum spec, network, security, screens, users and backups.">
+<meta name="theme-color" content="#FBF5E9">
+<meta property="og:title" content="Under the hood: SandwichDELI">
+<meta property="og:description" content="The technical details: server, minimum spec, network, security, screens, users and backups.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sandwichdeli.co.uk/under-the-hood/">
+<meta property="og:image" content="https://www.sandwichdeli.co.uk/images/icon.png">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="stylesheet" href="/site.css">
+<script src="/themes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the filling</a>
+<header>
+  <div class="wrap">
+    <a href="/"><img class="on-light" src="/images/logo.png" width="960" height="229" alt="SandwichDELI front page"><img class="on-dark" src="/images/logo-dark.png" width="960" height="242" alt="SandwichDELI front page"></a>
+    <nav aria-label="Main"><a href="/features/">Features</a><a href="/screenshots/">Screenshots</a><a href="/setups/">Setups</a><a href="/shops/">Shops</a><a href="/about/">About</a></nav>
+    <a class="button" href="/demo/">Try the demo</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap intro">
+    <h1>For chefs who read the manual.</h1>
+    <p>The server, the specs, the security and the small print. If you’ve ever fixed the shop’s Wi-Fi, this page is for you.</p>
+    <nav class="jump" aria-label="On this page"><a href="#server">Server</a><a href="#spec">Minimum spec</a><a href="#network">Network</a><a href="#guests">Guest Wi-Fi</a><a href="#security">Security</a><a href="#people">People and tablets</a><a href="#boards">Screens</a><a href="#data">Data and backups</a><a href="#limits">Limits</a></nav>
+  </section>
+  <section class="wrap list" id="server">
+    <div><h2>The server</h2><p>One program, one PC, no cloud.</p></div>
+    <dl><div><dt>Web server</dt><dd>Kestrel, the web server built into Microsoft’s ASP.NET Core, on .NET 10. No IIS to set up, and .NET comes with it.</dd></div><div><dt>Database</dt><dd>SQLite, in a single file on the shop PC. No database server to install or look after.</dd></div><div><dt>Screens and tablets</dt><dd>Ordinary web pages in a current browser. There’s nothing to install on them.</dd></div><div><dt>Internet</dt><dd>Not needed for day-to-day running. The fonts, pictures and help are all served from the shop PC.</dd></div></dl>
+  </section>
+  <section class="facts" id="spec">
+    <div class="wrap">
+      <h2>Minimum spec</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Minimum spec table"><table>
+        <thead><tr><th scope="col">Shop PC</th><th scope="col">Minimum</th><th scope="col">Comfortable</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Windows</th><td>Windows 10, 64-bit</td><td>Windows 11, 64-bit</td></tr>
+          <tr><th scope="row">Processor</th><td>Dual-core Intel or AMD</td><td>Quad-core Intel or AMD</td></tr>
+          <tr><th scope="row">Memory</th><td>4 GB</td><td>8 GB</td></tr>
+          <tr><th scope="row">Free disk space</th><td>1 GB</td><td>5 GB on an SSD, for photos and backups</td></tr>
+          <tr><th scope="row">Network</th><td>None for one PC. A router for anything more</td><td>Shop PC wired to the router</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="wrap list" id="network">
+    <div><h2>On your network</h2><p>It stays inside the shop.</p></div>
+    <dl><div><dt>Ports</dt><dd>5188 for http and 5443 for the optional https. Both can be changed.</dd></div><div><dt>Firewall</dt><dd>Windows may ask the first time. Allow it on private networks only.</dd></div><div><dt>A fixed address</dt><dd>Reserve the shop PC’s address on your router, so the tablets can always find it.</dd></div><div><dt>No port forwarding</dt><dd>SandwichDELI is made for a private network. Don’t open it to the internet.</dd></div><div><dt>Checking in from home</dt><dd>Use a VPN into the shop’s network, which many business routers can provide. Set an owner password first. The VPN is yours to set up: it isn’t part of SandwichDELI.</dd></div></dl>
+  </section>
+  <section class="wrap list" id="guests">
+    <div><h2>Guest Wi&#8209;Fi and VLANs</h2><p>Customers get the Wi-Fi. They don’t get the kitchen.</p></div>
+    <dl><div><dt>Guest Wi-Fi</dt><dd>Give customers their own Wi-Fi name, with guest isolation on, so their phones can’t reach the shop PC. Many ordinary routers can do this.</dd></div><div><dt>VLANs, for a tidier split</dt><dd>Business kit, such as TP-Link’s Omada range, can divide one set of cables and Wi-Fi points into separate networks.</dd></div><div><dt>A sensible layout</dt><dd>One network for the shop PC, screens and tablets. One for guests. One for anything else, such as cameras. Ask your card machine provider where theirs should go.</dd></div><div><dt>Block the traffic between them</dt><dd>VLANs alone may not be enough: many routers pass traffic between them until you add a rule. Block guests from the shop network.</dd></div><div><dt>Test it</dt><dd>Join the guest Wi-Fi on a phone and try the menu board’s address. It shouldn’t open.</dd></div><div><dt>Any make will do</dt><dd>You don’t need Omada, or VLANs, to run SandwichDELI. We just like customers and kitchens kept apart.</dd></div></dl>
+  </section>
+  <section class="wrap list" id="security">
+    <div><h2>Security</h2><p>You choose how much to switch on. We recommend all of it once you’re trading.</p></div>
+    <dl><div><dt>What’s on from the start</dt><dd>With nothing switched on, only the shop PC can open Admin. Other devices on the network can open the menu board, Training Day and the prep line, which includes stock and sold out.</dd></div><div><dt>Four layers you can add</dt><dd>An owner password, then staff PINs, then registered tablets only. A secure https connection can be added once there’s a password.</dd></div><div><dt>Passwords and PINs</dt><dd>Stored as salted PBKDF2-SHA256 hashes with 210,000 rounds, never as text. The owner password must be at least 12 characters.</dd></div><div><dt>Wrong guesses</dt><dd>Five wrong tries at one person block that device from trying them again for 15 minutes. Twenty wrong PINs from any mix of devices lock that person for 15 minutes.</dd></div><div><dt>Rate limiting</dt><dd>Sign-in attempts are limited to 20 a minute from each address. Orders from a device with nobody signed in are limited to 10 a minute, so nobody can flood the kitchen.</dd></div><div><dt>Sessions</dt><dd>Sign-ins time out after 10 minutes idle for staff and chefs and 20 for managers and admins, with a 12-hour limit. An open prep line keeps itself signed in. Signing out ends the session on the server.</dd></div><div><dt>Checked on the server</dt><dd>Prices and permissions are worked out on the server for every request. A browser can’t set its own price or give itself a promotion.</dd></div><div><dt>Browser protection</dt><dd>HttpOnly, SameSite=Strict cookies, a content security policy, no framing by other sites, and changes sent from other websites are refused.</dd></div><div><dt>Https</dt><dd>Uses the shop’s own certificate, so each device shows a warning until you add it. Until https is on, PINs and passwords cross your network unencrypted.</dd></div><div><dt>Activity history</dt><dd>Sign-ins and important changes are logged. The app can’t edit or delete the entries, and never records PINs or passwords.</dd></div></dl>
+  </section>
+  <section class="facts" id="people">
+    <div class="wrap">
+      <h2>People and tablets</h2>
+      <dl>
+        <div><dt>Adding people</dt><dd>Each person gets a role and a one-time PIN or password, shown once. They choose their own when they first sign in.</dd></div>
+        <div><dt>Someone leaves</dt><dd>Switch them off and they’re signed out straight away. Their history stays.</dd></div>
+        <div><dt>Registering a tablet</dt><dd>Each one gets its own key, shown once and stored only as a hash. With “registered tablets only” on, the prep line won’t work without one.</dd></div>
+        <div><dt>A tablet goes missing</dt><dd>Switch it off in Admin and its key stops working at once.</dd></div>
+      </dl>
+      <div class="scroll" tabindex="0" role="region" aria-label="What each role can do"><table>
+        <thead><tr><th scope="col">With sign-in on</th><th scope="col">Staff</th><th scope="col">Chef</th><th scope="col">Manager</th><th scope="col">Admin</th></tr></thead>
+        <tbody><tr><th scope="row">Take orders and use the prep line</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Move tickets to making and ready</th><td><span class="no">No</span></td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Record deliveries, counts and waste</th><td><span class="no">No</span></td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Edit methods</th><td><span class="no">No</span></td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Change dishes and prices</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">See costs, sales and profit</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Change the look</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td>Yes</td><td>Yes</td></tr><tr><th scope="row">Manage people, tablets and security</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td>Yes</td></tr></tbody>
+      </table></div>
+      <p class="more">The roles are fixed for now: you can choose who gets which, but not change what each one can do.</p>
+    </div>
+  </section>
+  <section class="wrap list" id="boards">
+    <div><h2>What shows on which screen</h2><p>All set from Admin, without climbing a ladder.</p></div>
+    <dl><div><dt>Each screen has its own address</dt><dd>Name a screen “drinks” and its address ends <code>/board?screen=drinks</code>. Open that once on the device and leave it there.</dd></div><div><dt>Choose by menu section</dt><dd>Tick the sections a screen shows. New dishes in that section appear by themselves.</dd></div><div><dt>Ordering, screen by screen</dt><dd>One main switch for the shop, then a tick for each screen that should have a basket.</dd></div><div><dt>Notices and team pages</dt><dd>Choose which screens show each one. Ordering screens and phones never do.</dd></div><div><dt>How updates arrive</dt><dd>Menu screens check every 15 seconds and the kitchen every 4. If the connection drops, they keep showing the last thing they had and keep trying.</dd></div><div><dt>Same address, same picture</dt><dd>Settings belong to the address, not the device. Two devices on one address always match. Menu screens are public on your network and don’t need registering.</dd></div></dl>
+  </section>
+  <section class="wrap list" id="data">
+    <div><h2>Data and backups</h2><p>Yours, on your PC.</p></div>
+    <dl><div><dt>Where it lives</dt><dd>In one folder, usually <code>C:\ProgramData\SandwichDELI</code>. Updating or removing the app leaves it alone.</dd></div><div><dt>Daily backups</dt><dd>The database is copied about once a day while the app is running. The newest 14 copies are kept.</dd></div><div><dt>Keep a copy elsewhere</dt><dd>Those backups sit on the same PC and don’t include your pictures. Copy the whole folder to a memory stick or cloud storage now and then.</dd></div><div><dt>Restoring</dt><dd>It’s a manual job: close the app and put the backup file back.</dd></div><div><dt>Protect the PC</dt><dd>The database itself isn’t encrypted. Use a Windows password, and turn on Windows drive encryption if your PC has it.</dd></div></dl>
+  </section>
+  <section class="facts" id="limits">
+    <div class="wrap">
+      <h2>Know the limits</h2>
+      <dl>
+        <div><dt>One PC does the work</dt><dd>If it’s off, so is everything else. There’s no automatic standby, so keep a paper menu and pad handy.</dd></div>
+        <div><dt>Windows only, for the server</dt><dd>It doesn’t run on a Mac, Linux or Raspberry Pi. Those can still be screens.</dd></div>
+        <div><dt>No public API</dt><dd>There’s no supported way to connect other software to it.</dd></div>
+        <div><dt>No security certificate on the wall</dt><dd>We test our own work, but it hasn’t had an independent security audit.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap end">
+    <h2>Got a harder question?</h2>
+    <p>Good. Send it over. If you’ve found a security problem, please email us privately first.</p>
+    <a class="button" href="mailto:hello@sandwichdeli.co.uk?subject=A%20techy%20question">Ask a techy question</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SandwichDELI. Menus and figures shown are samples.</span><nav aria-label="More pages"><a href="/">Front page</a><a href="/features/">Features</a><a href="/screenshots/">Screenshots</a><a href="/setups/">Setups</a><a href="/under-the-hood/">Under the hood</a><a href="/shops/">Shops</a><a href="/about/">About</a><a href="mailto:hello@sandwichdeli.co.uk">Email us</a></nav></div></footer>
+</body>
+</html>

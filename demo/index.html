@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the demo: SandwichDELI</title>
+<meta name="description" content="Place a pretend order on the menu board and watch it land in the kitchen.">
+<meta name="theme-color" content="#FBF5E9">
+<meta property="og:title" content="Try SandwichDELI">
+<meta property="og:description" content="Place a pretend order on the menu board and watch it land in the kitchen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sandwichdeli.co.uk/demo/">
+<meta property="og:image" content="https://www.sandwichdeli.co.uk/images/icon.png">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/themes.js"></script>
+</head>
+<body class="demo">
+<a class="skip" href="#board">Skip to the menu board</a>
+<header>
+  <div class="bar-top">
+    <a href="/"><img class="on-light" src="/images/logo.png" width="960" height="229" alt="SandwichDELI front page"><img class="on-dark" src="/images/logo-dark.png" width="960" height="242" alt="SandwichDELI front page"></a>
+    <div class="views" role="group" aria-label="What to show">
+      <button type="button" data-view="both">Side by side</button>
+      <button type="button" data-view="board">Menu board</button>
+      <button type="button" data-view="kitchen">Kitchen <span id="open-count" class="count"></span></button>
+    </div>
+    <label class="flavour">Flavour <select id="flavour"></select></label>
+  </div>
+</header>
+<p class="notice">This is a demo with sample data. Order what you like: no sandwiches will be harmed. <button type="button" id="again">Start again</button></p>
+
+<main id="stage">
+  <section id="board" aria-labelledby="board-title">
+    <div class="screen-head"><h1 id="board-title">Menu board</h1><p>What your customers see. Tap a dish to order it.</p></div>
+    <nav id="sections" aria-label="Menu sections"></nav>
+    <div id="menu"></div>
+    <p class="allergy">Sample menu only. Do not use it as allergen information. In your shop, customers should always tell staff about allergies before they order.</p>
+    <div id="basket-bar" hidden><span id="basket-sum"></span><button type="button" class="button" id="open-basket">See your order</button></div>
+  </section>
+
+  <section id="kitchen" aria-labelledby="kitchen-title">
+    <div class="screen-head"><h1 id="kitchen-title">Kitchen</h1><p>What your team sees. Tap a ticket to move it along.</p></div>
+    <div id="lanes"></div>
+    <details id="stock"><summary>Run out of something?</summary><p>Tick a dish and watch the menu board catch up.</p><div id="sold-out"></div></details>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SandwichDELI. Menus and figures shown are samples.</span><nav aria-label="More pages"><a href="/">Front page</a><a href="/features/">Features</a><a href="/screenshots/">Screenshots</a><a href="/setups/">Setups</a><a href="/under-the-hood/">Under the hood</a><a href="/shops/">Shops</a><a href="/about/">About</a><a href="mailto:hello@sandwichdeli.co.uk">Email us</a></nav></div></footer>
+
+<dialog id="card" aria-labelledby="card-title"></dialog>
+<div id="said" role="status" aria-live="polite"></div>
+<script src="/demo/demo.js"></script>
+</body>
+</html>
