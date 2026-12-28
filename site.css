@@ -36,6 +36,8 @@ header img { display: block; width: clamp(170px, 24vw, 230px); height: auto; }
 }
 .button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .plain { color: var(--accent); font-weight: 800; text-underline-offset: 4px; }
+/* Links to other websites open in a new tab, and get a small arrow */
+.away::after { content: "\2060\2197\FE0E" / ""; font-size: .85em; margin-left: .15em; }
 header .button { padding: 9px 18px; font-size: 1rem; }
 
 /* Opening */
