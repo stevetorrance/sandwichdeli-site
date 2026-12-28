@@ -161,8 +161,8 @@ nav a:not(.button):hover, nav a[aria-current] { text-decoration: underline; text
 .setup h3 { font-size: 1.6rem; font-weight: 850; line-height: 1.15; }
 .setup > div > p { margin-top: 8px; font-size: 1.25rem; color: var(--muted); }
 .setup dl { margin-top: 16px; }
-.setup dl div + div, .shop dl div + div { margin-top: 10px; }
-.setup dt, .shop dt { font-weight: 800; }
+.setup dl div + div { margin-top: 10px; }
+.setup dt { font-weight: 800; }
 .loaf p { margin-top: 16px; max-width: 40rem; }
 .loaf figure { margin-top: 28px; background: var(--ground); overflow-x: auto; }
 .loaf .kit { min-width: 620px; }
@@ -180,13 +180,6 @@ nav a:not(.button):hover, nav a[aria-current] { text-decoration: underline; text
 .ring { stroke: var(--primary); }
 .dot, .block { fill: var(--accent); }
 .faint { fill: var(--line); }
-.listing { padding-bottom: clamp(52px, 7vw, 88px); }
-.listing > p { margin-top: 12px; color: var(--muted); }
-.shop { max-width: 30rem; margin-top: 26px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.shop.sample { border: 2px dashed var(--muted); }
-.shop h3 { font-size: 1.6rem; font-weight: 850; line-height: 1.2; }
-.shop .label { margin-bottom: 8px; font-weight: 800; color: var(--accent); }
-.shop dl { margin-top: 14px; }
 .facts dl + .button { margin-top: 32px; }
 
 @media (max-width: 860px) { .brain .wrap, .story, .setup { grid-template-columns: minmax(0, 1fr); } }
